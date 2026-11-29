@@ -1,0 +1,49 @@
+// MLQ : 
+      multilevel queue scheduling :
+
+// there are three processes queue in multilevel queue scheduling :
+1) system processes queue scheduling                // high priority 
+2) foreground processes queue scheduling 
+3) background processes queue scheduling           // low priority 
+
+// priority decreases among the order 
+
+
+// scheduling among the queues :
+1) fixed priority scheduling preemptive scheduling method . 
+2) time slicing 
+
+1) fixed priority scheduling preemptive scheduling method : when the higher priority arrives the lower priority waits suffers from starvation . 
+2) time slicing : minimum time time slicing gives soln by starvation 
+
+*) Disadvantages of multilevel scheduling :
+1) some procecess may starve for cpu some higher priority queue becoming empty 
+2) it is inflexible 
+
+
+// MLFQ :
+      multilevel feedback queue scheduling :
+
+
+// there are three processes queue in multilevel queue scheduling :
+1) system processes queue scheduling                // high priority 
+2) foreground processes queue scheduling 
+3) background processes queue scheduling           // low priority 
+
+// if  we have RR ( round robin ) completed foreground processit is get degraded 
+
+---> methodology : if a processes cant be executed at its quantum number of time it is degraded to another level queue . 
+
+aging : is a scheduling technique used to prevent starvation by gradually increasing the priority of processes that unit of the system for a long time . 
+
+aging is solution for the problem of starvation . 
+
+
+
+
+
+
+
+
+
+
