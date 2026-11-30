@@ -1,0 +1,75 @@
+// FCFS algorithm :
+
+advantages :
+1) easy to implement
+2) no complex logic 
+3) no starvation 
+
+Disadvantages :
+1) no option of preemptive 
+2) convey effect makes system slow 
+
+
+// SJF :
+
+advantages : 
+1) minimum average waiting time among non preemptive scheduling 
+2) better throughput in continue run 
+
+advantages : 
+1) no practical implementation because burst time is not known in advance 
+2) no option of preemption 
+3) longer may suffer from feedback 
+
+// SRTF :
+
+Advantages :
+1) minimum average waiting time among all scheduling algorithnms 
+2) better throughput iin continue run
+
+Disadvantages :
+1) no practical implementations because burst time is not known in advance 
+2) longer process may suffer from starvation 
+
+
+// Priority based scheduling : 
+
+Advantages
+1) better response time for real situations 
+
+disadvantages :
+1) low priority processes may siffer from starvation 
+
+// Round robin :
+
+Advantage : 
+1) no starvation process execute one by one 
+2) better instruction 
+3) burst time is not required to be known in advance 
+
+disadvantage : 
+1) average waiting time and turn around time is more in round robin
+2) degrade to FCFS 
+
+// these are the five scheduling algorithms which is used to schedule and used for shceudling the tasks 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
