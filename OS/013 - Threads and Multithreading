@@ -1,0 +1,89 @@
+Thread 
+    componenet of process / Lightweight of a process 
+
+Basic concept of a thread : provides a way to improve a application perform use through parallelism 
+asssume : concept of a owner who is going to build a pg for every student who comes to the studies this is the basic of a thread 
+and competator who is going to build a pg for many students and going to make one kitchen and one leaving hall for every one provides bedroom
+for everyone here shows how the space is utilized and memory wastage not happened and this is the concept of multithreading 
+
+// multiple thread in a process is know as multithreading
+// single thread in a process is known as thread 
+
+thera a four section in a process that can be shared with a thread 
+1) code section 
+2) data section 
+3) os resources 
+4) open files and signs 
+// these all the information shared to the thread 
+
+// which are the resources doesnot shared by the thread . 
+1) Thread Id 
+2) register set 
+3) stack 
+4) program counter 
+// these are not shared by an thread . 
+
+// Advantages of an multithreading :
+1) responsiveness 
+2) faster context switches 
+3) resources sharing 
+4) economy 
+5) commmunication 
+6) utlilization of multiprocessors 
+
+// there are two types of multilevel thread 
+1) User level thread 
+2) Kernel level thread 
+
+1) User level thread : multithreading in user level processes.
+2) Kernel level thread : multithreading in OS level processes.
+
+NOTE : kernel is unaware of multilevel threading 
+
+User level thread                                                      Kernel level thread 
+1) multithreading in user level process                        1) multithreading in os level process 
+2) created without kernel                                      2) kernel itself a multithreded 
+3) context switches is very fast                               3) context swithces are very slow 
+4) os block entire process                                     4) individual thread can be processes 
+5) generic and can run on any os                               5) specific to os 
+6) faster to create and manage                                 6) slower to create and manage 
+
+
+
+there are threading models : 
+1) many-one level threading : many threading attached to one specific os thread 
+2) one - one level threading : one thread attached to specific one os thread 
+3) many -many level threading  : many threads attached to many os threads 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
