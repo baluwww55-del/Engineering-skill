@@ -1,0 +1,40 @@
+Process synchronisation :
+
+// First we go for types of processes :
+1) independent 
+2) communicating / cooperating / coordinating 
+
+Independent : the process cant communicate to another process known as independent process 
+            *) doesnot affected by other processes 
+            *) doesnot affect other processes 
+
+communicating / coordinating / cooperating : this is known as processes where communicating to each other and synchronisation takes place 
+
+Process synchronisation :
+              is the way of communicating / coordinating / cooperating between two each other processes is known as process synchronisation 
+
+synchronisation :
+              when two peoples works on same rules is known as synchronisation 
+
+Critical section : 
+            is the part where synchronisation takes place is known as critical section . 
+
+
+Race condition : where the multiple process doesnot follow the sequence is known as race condition 
+1) violation of synchronisation 
+2) no part of critical section 
+
+Need of synchronisation :
+                 to process communication with each other processes 
+problems without synchronisation :
+1) Inconsistency . 
+2) Loss of data . 
+3) Deadlock .
+
+critical section : is the process where the communicating is required multiple process only synchronisation required that particular
+                    part is known as critical section . 
+
+Why does race condition occurs ?
+-- Lack of synchronisation the race condition occurs ( no understanding of each other processes ) 
+
+
