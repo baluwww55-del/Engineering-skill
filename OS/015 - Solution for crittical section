@@ -1,0 +1,70 @@
+// Solution for critical section 
+
+there are majorly three solutions for critical section : 
+1) mutual exclusion 
+2) Progress 
+3) Bounded waiting
+
+1) Mutual exclusion : 
+                in this where the one process has to enter the critical section once at a time . 
+
+2) progress : 
+                if no any process is in critical section then one process has to enter into this critical section it should be allowed to enter into 
+                the critical section of there is no any other process is being execute there 
+
+3) Bounded waiting : 
+                if one process is being in execution then other process has to wait this is known as bounded waiting / Limited waiting . 
+
+// these are the three solutions which are for critical section 
+
+and there are two methods to satisfy in the software synchronisation :
+1) Using lock variable 
+Boolean lock = false 
+while (true )
+{
+  while (lock);
+  lock = true;                                   // this is for process p0
+  CS ;
+  lock = false ; 
+  RS
+}
+
+Boolean lock = false 
+while (true )
+{
+  while (lock);                                 // this is for process p1
+  lock = true; 
+  CS ;
+  lock = false ; 
+  RS
+}
+
+// not satisfies the mutual exclusion here . 
+
+2) Using turn variable
+
+int turn = 0;
+while(true)                                // this is for process p0 
+{
+  while(turn!=0);
+  CS;
+  turn = 1;
+  RS;
+}
+
+int turn = 0;
+while(true)                               // this is for process p1 
+{
+  while(turn!=0);
+  CS;
+  turn = 1;
+  RS;
+}
+
+// mutual exclusion is satisified here .
+// But progress is not satisfied here .
+
+// these are for the software synchronisation . 
+// But progress is not satisfied 
+
+// so this is the concept of lock and turn variable here . 
