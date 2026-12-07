@@ -1,0 +1,62 @@
+// Synchronization hardware :
+*) Instruction supported by the cpu and those used for provide synchronization 
+*) these synchrnization is known as priviliged synchronization due to they exist in the hardware means kernel itself . 
+
+Total two types of synchrnization hardware 
+1) swap ()
+2) Testandset()
+
+
+2) testandset()
+returns the current value and sets its flag to the true 
+
+eg : Boolean lock = false ; 
+      Boolean testandset(Boolean *trg)
+{
+      boolean rv = *trg;                                                              // Provides / satisfies mutual exclusion 
+      *trg = true ;
+      returj rv;
+}
+
+// mutual exclusion : in an critical section only one process has to execute so it is known as critical section . 
+// this is type of a atomic 
+atomic : atomic means no preemption / parameters can be setted :( when a execution starts it has to end itself either wisee it has to start from zero again it is known as atomic ). 
+
+// it also holds busy waiting 
+busy waiting : a process exectues on a cpu but cannot go further because of critical section ( means waiting for critical in a loop is known as busy waiting ) . 
+
+swap () 
+Boolean key lock = false 
+void swap (Boolean *a Boolean *b) 
+{
+    boolean = temp = *a;
+    *a = *b;
+    *b = temp; 
+}
+
+
+p0 ----> process 0 example 
+key = true ;  
+lock = false ;
+while (true)
+{
+  key = true;
+  while(key==true)
+  swap(&lock,&key);
+  key = true;
+  CS;
+  lock = false;
+  RS;
+}
+
+Note : when lock is false it enters into critical section when lock is true it gets to stuck in the loop itself . 
+but when the both statement are true it gets stuck ovver in the loop of swap itself as we can see swap loop has semicolon . 
+
+*) if both the process goes by getting true then there will be no mutual exclusion due to preemption . 
+
+// simple gate pyq knowledge 
+1) gang scheduling = thread process scheduling . 
+2) rate monotonic scheduling = real time scheduling .  
+3) fair share scheduling = gurranted scheduling .
+
+
