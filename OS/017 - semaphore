@@ -1,0 +1,69 @@
+// synchrinizations tools :
+
+there are majorly two types of synchronization tools :
+1) semaphore 
+2) monitor 
+
+1) semaphore : 
+        is a tool which is used for to synchronization for integer value which can be accessed using following function 
+
+1) wait () / p() / degrade() / lower () 
+2) signal() / v() / up() / upper () 
+
+1) wait () : means decrement 
+2) signal () : means increment 
+
+1) eg : wait () : it decreases the given value 
+assume s = 1 
+wait(S)
+{
+  while(s<=0); // the condition is false so it executes by coming out of the empty loop 
+  s--;
+}
+
+2) eg : signal () : it increments the given value 
+assume s = 0 
+signal(s)
+{
+    s++;   // it increment the given value 
+}
+
+the wait gives the busy waiting  : waiting for the critical section stuck in the loop known as busy waiting 
+
+types of semaphore : 
+1) Binary semaphore 
+2) Counting semaphore 
+
+1) Binary semaphore : which gives the two value 0 or 1 .
+2) counting semaphore : which give the integer value .
+
+characterstics of semaphore : 
+1) provides mutual exclusion . 
+2) to control the resources . 
+3) using semaphore can lead to have a deadlock .
+4) using semaphore can lead to have a starvation .
+5) using semaphore can be busy waiting solutions . 
+6) semaphores may lead to priority invesions .  
+7) semaphores are machine independent .
+
+critical section solution :
+
+s = 1 
+while(true)
+{
+  wait(s);     // decrement the value to 0 and stores in the critical section . 
+  CS;
+  signal(s);   // increment the value to 1 . 
+}
+
+to provide mutual exculsion 
+while(true)
+{
+  wait(s);      // then again comes to the zero 
+  CS;
+  signal(s);    // then again comes to the one 
+}
+
+
+// this is the basic explanations of semaphore . 
+
