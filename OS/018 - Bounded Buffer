@@ -1,0 +1,37 @@
+// Bounded Buffer :
+        something is bounded in the buffer is known as bounded buffer problem 
+
+we have two process in Bounded Buffer problems :
+1) Producer 
+2) Consumer 
+
+1) Producer () : produces the buffer when the buffer is empty and blocks when the buffer is full .  
+2) Consumer () : consumer access when the buffer is full and blocks when the empty is full .
+
+block diagram of Bounded Buffer :
+Producer   --- Buffer --- Consumer 
+
+
+// Bounded Buffer problem solutions : 
+1) mutex == > which provides the mutual exclusion ( Binary semaphore )
+2) Full ==> shows when the buffer is full 
+3) empty ==> shows when the buffer is empty 
+
+
+Producer () -------> algorithm 
+{
+    wait(empty)                 // first it decreases or to check the buffer whether it is empty to produce or not 
+    wait(mutex)                 // it produces 
+    signal(mutex)              // the consumer consumer the buffer 
+    signal(empty)              // it shows that the consumer has accessed the buffer and the buffer is empty
+}
+
+Consumer () --------> algorithm 
+{
+      wait(full)                 // consumer try to access 
+      wait(mutex)                // blocks access to critical section and try to access 
+      signal(mutex)              // consumer consumer the items 
+      signal(full)               // shows the signal is full 
+}
+
+// this is the basic example of Producer and Consumer problem in the bounded buffer problem . 
