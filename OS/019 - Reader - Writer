@@ -1,0 +1,62 @@
+// Reader - Writer problem :
+*) consider a situation where we have a file ahared between many people 
+*) if one of the people tries wroiting a file no other person should be reading or writing at the same time 
+*) however if some person is reading the file then otherrs may not read it at the same time 
+
+eg : for reader and writer problem 
+reader ( speakeer ) : one person can listen or many person can listen 
+writer ( headphone ) : only one person can listen at a time no person cant listen the music 
+
+solution for the problem : 
+1) if a writer is accessing a file then all others readers and writers will be blocked 
+2) if any readers then other readers can read but writer will be blocked 
+
+variables : 
+mutex : only one process can write at a time ( Binary semaphore ) provides mutual exclusion 
+wrt : Binary semaphore to restrict readers writers if writing is going on 
+readcount : integer variable denotes no of active readius 
+
+initialization : 
+mutex = 1
+wrt = 1
+read count = 0 
+
+writer process () :
+      writer 
+      {
+            wait(wrt)
+                // perform writing 
+            signal(wrt)
+      }
+// algorithm for the writer processs 
+
+Reader process () 
+        Reader()
+        {
+            wait(mutex)
+            readcount++;
+            if( readcount == 1)
+            wait(wrt) 
+            signal(mutex) // performs reading 
+            wait(mutex)
+            readcount--;
+            if(readcount==0)
+            signal(wrt)
+            signal(mutex)
+        }
+// algorithm for the reader process 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
