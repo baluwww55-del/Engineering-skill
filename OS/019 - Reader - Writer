@@ -1,7 +1,7 @@
 // Reader - Writer problem :
 *) consider a situation where we have a file ahared between many people 
 *) if one of the people tries wroiting a file no other person should be reading or writing at the same time 
-*) however if some person is reading the file then otherrs may not read it at the same time 
+*) however if some person is reading the file then otherrs may  read it at the same time 
 
 eg : for reader and writer problem 
 reader ( speakeer ) : one person can listen or many person can listen 
