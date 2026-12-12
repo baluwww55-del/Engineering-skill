@@ -1,0 +1,36 @@
+//  Dining philosopher problem : 
+*) K philosophers seated around a circular table .
+*) there is one chopstick between each philosopher .
+*) A philosopher may eat if he can pick up the two chopsticks adjacent to him .
+*) one chopstick may be picked up by any one of its adjacent follower but not both .
+
+Dining phisopher problem algorithm :
+*) We need an every of chopstick of n prevent in dining table 
+
+*) Binary semaphore 
+      chosptick[5] = { 1,1,1,1,1}
+      {
+          wait(chopstick[i])
+          wait(chosptick[(i+1) % k])
+          signal(chopstick[i])
+          signal(chopstick[(i+1) % 5])
+      }
+
+// basic algorithm of dining philosopher algorithm 
+
+ Dining philosopher problem : solution 
+
+1) there should be at most ( k - 1 ) philosopher on the table .
+2) A philosopher should only be allowed to pick their chopsticks if both are available at the same time . 
+3) one philosopher should pick the left chosptick first and then right chopstick next ; while all others will pick the right one first then left once . 
+
+this will run difference code from the previous one 
+ chosptick[5] = { 1,1,1,1,1}
+      {
+          wait(chosptick[(i+1) % k])
+          wait(chopstick[i])
+          signal(chopstick[(i+1) % 5])
+          signal(chopstick[i])
+      }
+
+// this is the basic algorithm for the dining philosopher problem . 
