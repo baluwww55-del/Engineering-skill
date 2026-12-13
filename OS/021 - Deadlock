@@ -1,0 +1,49 @@
+// deadlock intro 
+
+operations on resources :
+1) request 
+2) use 
+3) release 
+
+1) request :
+        when a processs want resources it will request the operating system to provide that resources . 
+
+2) use : 
+      when an operating system provides the resources the process will use the resources . 
+
+3) release : 
+          when usage is completed of the resouces provided by the operating system it will release the resources . 
+
+
+// Deadlock  :
+    If two process waiting for such an event  it is known as resources . 
+
+eg :
+--> employee is waiting to the increment to do his best work . 
+--> manages is waiting to increment salary after seeing the employee best work .
+ both are waiting it is known as deadlock 
+
+necessary condition for deadlock :
+1) Mutual exclusion 
+2) Hold and wait 
+3) No preemption 
+4) Circular wait 
+
+1) Mutual exclusion : only one process has to wait until its execution get complete 
+2) Hold and wait : one process has to wait and another process has to hold the resources 
+3) NO preemption : no resources is forcefully stopped 
+4) Circular wait : mutliple process is in waiting for the resources to each other 
+
+these four conditons should satisfy then only the deadlock occurs . 
+
+resource allocation graph : 
+1) Vertices 
+2) Edges 
+
+1) Vertices : vertices has two vertice :
+*) process ( "circle representation" )
+*) resources (" squaren representation ") 
+
+2) Edges : edges has two edges
+*) request (" process to resources ") 
+*) allocation (" instance to resources ")
