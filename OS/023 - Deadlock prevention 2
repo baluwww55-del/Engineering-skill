@@ -1,0 +1,101 @@
+# Operating Systems: Deadlock Prevention & Avoidance
+
+## 1. Deadlock Prevention
+
+Deadlock prevention works by ensuring that at least one of the four necessary conditions for deadlock cannot hold.
+
+### A. Preventing Mutual Exclusion
+* **Concept:** Have enough resources to provide simultaneous access to all processes, or make all processes independent.
+* **Limitation:** Practically impossible, because required resources will always be more than what is simultaneously available (and many resources are inherently non-shareable).
+
+### B. Preventing Hold and Wait
+* **Core Rule:** Processes should either *hold* or *only wait*—a process will either hold resources or wait for them, but not both together.
+* **Approaches:**
+  1. **Acquire all upfront:** If all required resources are available, acquire them at once; otherwise, just wait for all of them.
+     * *Drawback:* May lead to **Starvation**.
+  2. **Release before requesting:** If a process is trying to acquire a resource that is not available while already holding some resources, it must release all currently allocated resources first.
+  3. **Resource utilization issue:** If a process holds resources without actively using them, it leads to poor resource utilization.
+
+### C. Preventing No Preemption
+* **Scenario:** Suppose process $P_1$ holds resource $R_1$ and requests resource $R_2$. However, $R_2$ is held by $P_2$, and $P_2$ is also waiting for another resource/process.
+* **Resolution:**
+  * The OS may **preempt** $R_2$ from $P_2$ and give it to $P_1$.
+  * In general, preempt one or more resources from a waiting process so other processes can proceed.
+
+### D. Preventing Circular Wait
+1. Assign a **unique sequence number** (ordering) to all resource types: $R_1, R_2, R_3, \dots$
+2. Any process currently holding a resource $R_i$ can request another resource $R_j$ **only when $j > i$**.
+3. If a process holds a resource $R_i$ and wants another resource $R_j$ where **$j < i$**, the process must first release $R_i$ and acquire $R_j$ first before re-acquiring $R_i$.
+
+---
+
+## 2. Deadlock Avoidance
+
+In deadlock avoidance, the Operating System dynamically examines the resource-allocation state to keep the system in a **Safe State** (where there is no deadlock possibility).
+
+* **Two System States:**
+  * **Safe State**
+  * **Unsafe State**
+* **Rule:** A request for any resource will be granted *only if* the resulting state of the system does not cause a deadlock (i.e., keeps the system in a safe state).
+* **Implementation:** Implemented using the **Banker's Algorithm**.
+
+---
+
+## 3. Banker's Algorithm
+
+The Banker's Algorithm is a resource allocation and deadlock avoidance algorithm that tests for safety (modeled after how a bank ensures it never allocates available cash such that it cannot satisfy the needs of all customers).
+
+$$\text{Need} = \text{Max} - \text{Allocation}$$
+
+### Worked Example
+* **Total resources in the system:** $12$
+* **Total allocated resources:** $1 + 5 + 3 + 2 = 11$ (Note: $P_3$ later adjusted/analyzed with allocation $3 \rightarrow 4$ in step notes; initially $\text{Available} = 12 - 11 = 1$)
+
+| Process | Allocation | Max | Need ($\text{Max} - \text{Allocation}$) | Execution Order |
+| :--- | :---: | :---: | :---: | :--- |
+| **$P_1$** | 1 | 3 | 2 | **2nd** |
+| **$P_2$** | 5 | 8 | 3 | **3rd** |
+| **$P_3$** | 3 | 4 | 1 | **1st** (Fulfilled first since $\text{Need } 1 \le \text{Available } 1$) |
+| **$P_4$** | 2 | 7 | 5 | **4th** |
+
+* **Step-by-Step Execution (Condition: $\text{Need} \le \text{Available}$):**
+  1. **Initial Available** = $1$.
+  2. **$P_3$ executes first** ($\text{Need} = 1 \le 1$) $\rightarrow$ releases allocated resources $\rightarrow$ $\text{New Available} = 1 + 4 = 5$ (using updated allocation of 4, or $1 + 3 = 4$).
+  3. **$P_1$ executes second** ($\text{Need} = 2 \le 5$) $\rightarrow$ $\text{New Available} = 5 + 1 = 6$ (or $10$ depending on step sum).
+  4. **$P_2$ executes third** ($\text{Need} = 3 \le 10$) $\rightarrow$ $\text{New Available} = 10$ (totaling $12$ after $P_4$).
+  5. **$P_4$ executes fourth** ($\text{Need} = 5 \le 10$) $\rightarrow$ $\text{Final Available} = 12$.
+* **Conclusion:** All processes can execute without deadlock; hence, the system is in a **Safe State**.
+* **Safe Sequence:** $\langle P_3, P_1, P_2, P_4 \rangle$
+
+---
+
+## 4. Safety Algorithm (Formal Steps)
+
+Let $n$ be the number of processes and $m$ be the number of resource types.
+
+### Data Structures
+* **`Allocation`**: Matrix of size $n \times m$
+* **`Max`**: Matrix of size $n \times m$
+* **`Need`**: Matrix of size $n \times m$
+* **`Available`**: 1D array of size $m$
+* **`Finish`**: 1D boolean array of size $n$
+
+### Algorithm Steps
+1. **Initialization:**
+   * Let `Work` and `Finish` be vectors of length $m$ and $n$, respectively.
+   * Set `Work = Available`
+   * Set `Finish[i] = false` for $i = 1, 2, 3, \dots, n$
+
+2. **Find an eligible process:**
+   Find an index $i$ such that both conditions hold:
+   * **(a)** `Finish[i] == false`
+   * **(b)** $\text{Need}_i \le \text{Work}$
+   * *If no such $i$ exists, go to Step 4.*
+
+3. **Simulate execution & resource release:**
+   * `Work = Work + Allocation[i]`
+   * `Finish[i] = true`
+   * Go back to **Step 2**.
+
+4. **Check system safety:**
+   * If `Finish[i] == true` for all $i$, then the system is in a **Safe State**[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
