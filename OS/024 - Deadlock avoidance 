@@ -1,0 +1,43 @@
+## 5. Deadlock Avoidance: Resource-Request Handling
+
+In deadlock avoidance, the Operating System tries to keep the system in a **Safe State** using the **Banker's Algorithm**—a resource allocation and deadlock avoidance algorithm that tests for safety.
+
+### Example Scenario
+* **Question:** What happens if process $P_1$ requests **1 additional instance** of resource type `A` and **2 instances** of resource type `C`?
+* **Request Vector:** `Request(P1) = <1, 0, 2>`
+
+### Checks Before Granting a Request
+1. **Check if the request is valid:**
+   * Condition: `Request <= Need`
+2. **Check if enough resources are available:**
+   * Condition: `Request <= Available` (If valid, proceed to simulate allocation)
+   * *Note:* If there are enough resources to fulfill two process requests **individually**, the OS can still fulfill them one at a time, even if not both simultaneously.
+3. **Simulate allocation and check safety:**
+   * Temporarily update the state and run the **Safety Algorithm** to detect whether the system stays in a safe state:
+     * Increment the process's `Allocation` as per the request.
+     * Update the changed `Need` (decreased as per the request).
+     * `Available = Available - Request` of that process.
+   * **Decision:**
+     * If the resulting state is **Safe**, the request is **granted**.
+     * If the resulting state is **Unsafe**, the request is **not granted** (note: your handwritten page has a small slip writing *"If system is in safe state request will not be granted"*—the correct rule, matching your next page, is that a **safe** state grants the request and an **unsafe** state denies it).
+
+---
+
+## 6. Resource-Request Algorithm (Formal Steps)
+
+Let `Request_i` be the request vector for process $P_i$.
+
+1. **Validate against maximum claim:**
+   * If `Request_i <= Need_i`, go to **Step 2**.
+   * Otherwise, raise an **error condition**, since the process has exceeded its maximum claim.
+
+2. **Check current availability:**
+   * If `Request_i <= Available`, go to **Step 3**.
+   * Otherwise, $P_i$ must **wait**, since the required resources are not currently available.
+
+3. **Pretend to allocate the resources:**
+   Modify the system state temporarily as follows:
+   ```text
+   Available    = Available - Request_i
+   Allocation_i = Allocation_i + Request_i
+   Need_i       = Need_i - Request_i
