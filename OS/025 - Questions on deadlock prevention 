@@ -1,0 +1,43 @@
+ 7. Deadlock Prevention & Occurrence: Numerical Problems
+
+### Problem 1: Minimum Resources to Avoid Deadlock
+**Question:** Consider a system with **3 processes** ($A, B, C$). All 3 processes require **4 resources** each to execute. What is the **minimum number of resources** the system should have so that deadlock never occurs?
+
+* **Worst-case allocation (Deadlock condition):**
+  * Allocate $4 - 1 = 3$ resources to each process ($P_1, P_2, P_3$ / $A, B, C$).
+  * Total allocated = $3 + 3 + 3 = 9$.
+  * At this state, deadlock occurs because all 3 processes are waiting for **1 more resource**.
+* **Preventing deadlock:**
+  * Add **1 extra resource** to the available pool (remaining = `1`).
+  * Allocate that 1 resource to $B$ (or any process) $\rightarrow$ it completes execution, releases all its allocated resources, and the remaining two processes can execute.
+* **Answer:** $9 + 1 = \mathbf{10}$ resources[span_0](start_span)[span_0](end_span).
+
+---
+
+### Problem 2: Maximum Resources Where Deadlock May Occur
+**Question:** Consider a system with **4 processes** ($A, B, C, D$). All 4 processes require **6 resources** each to execute. What is the **maximum number of resources** the system should have such that deadlock may still occur?
+
+| Process ($P$) | Max Need ($\text{Max}$) | Allocated for Deadlock ($D = \text{Max} - 1$) |
+| :---: | :---: | :---: |
+| **$A$** | 6 | 5 |
+| **$B$** | 6 | 5 |
+| **$C$** | 6 | 5 |
+| **$D$** | 6 | 5 |
+
+* **Calculation:**
+  $$\text{Maximum resources for deadlock} = 5 + 5 + 5 + 5 = \mathbf{20}$$
+* **Answer:** $\mathbf{20}$ resources[span_1](start_span)[span_1](end_span).
+
+---
+
+### Problem 3: General Formula (Single Resource Type)
+**Question:** Consider a system with **$n$ processes** and a single resource type $R$. Each process requires **$k$ instances** of $R$ to execute. What is the **maximum number of instances** of $R$ that can cause a deadlock (and the minimum to avoid it)?
+
+* **Processes:** $P_1, P_2, \dots, P_n$
+* **Max requirement per process:** $k$
+* **Allocation causing deadlock:** Each process holds $(k - 1)$ resources:
+  * **Maximum resources causing deadlock:**
+    $$n(k - 1)$$
+* **Minimum resources to avoid deadlock (deadlock-free):**
+  * Add 1 extra resource so at least one process can finish:
+    $$n(k - 1) + 1 = nk - n + 1$$[span_2](start_span)[span_2](end_span)
