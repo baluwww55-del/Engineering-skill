@@ -1,0 +1,54 @@
+10. Recovery from Deadlock
+
+There are three basic approaches to recovering from a deadlock:
+1. **Inform the system/operator** and allow manual intervention.
+2. **Terminate one or more processes** involved in the deadlock.
+3. **Preempt resources** from processes.
+
+### A. Process Termination
+* Terminate **all processes** involved in the deadlock.
+* Terminate processes **one by one** until the deadlock is broken.
+
+### B. Resource Preemption
+Important issues to be addressed when preempting resources to relieve a deadlock:
+1. **Selecting a victim**
+2. **Rollback**
+3. **Starvation**[span_0](start_span)[span_0](end_span)
+
+---
+
+## 11. Deadlock Detection Algorithm (Formal Steps)
+
+Let `Work` and `Finish` be vectors of length $m$ and $n$, respectively.
+
+1. **Initialization:**
+   * Set `Work = Available`
+   * For $i = 0, 1, \dots, n-1$:
+     * If `Request_i == 0`, then `Finish[i] = true`
+     * Otherwise, `Finish[i] = false`
+
+2. **Find an index $i$ such that both conditions hold:**
+   * **(a)** `Finish[i] == false`
+   * **(b)** `Request_i <= Work`
+   * *If no such $i$ exists, go to **Step 4**.*
+
+3. **Simulate execution & release resources:**
+   * `Work = Work + Allocation_i`
+   * `Finish[i] = true`
+   * Go to **Step 2**.
+
+4. **Check deadlock state:**
+   * If `Finish[i] == false` for some $i$ ($0 \le i < n$), then the system is in a **deadlock state**.
+   * Moreover, if `Finish[i] == false`, then process $P_i$ is **deadlocked**.[span_1](start_span)[span_1](end_span)
+
+---
+
+## 12. Factors for Process Termination
+
+When deciding which process(es) to terminate to break a deadlock, consider the following factors:
+1. **Process priority**
+2. **How long the process has been running** and how close it is to finishing
+3. **How many and what type of resources** the process is holding
+4. **How many more resources** the process needs to complete
+5. **How many processes** will need to be terminated
+6. **Whether the process is interactive or batch**[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)
