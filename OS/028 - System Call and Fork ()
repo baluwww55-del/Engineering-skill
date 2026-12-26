@@ -1,0 +1,65 @@
+System call 
+Programmatic way in which computer program request a service from the kernel 
+
+All the functionalities or services returned in kernel 
+To use the kernel facilities by an use he should make an system call 
+
+Kernel : collection of so many functions (programs)
+Kernel ( Operating system )
+Eg : right click ( we get options ) it is known as the service of os it should make a system call 
+( This is the basic example of system call )
+
+HOW SYSTEM CALL WORKS :----
+Request of process -->interrupt request kernel -->control to transfer kernel-->kernel checks if operating can be done --> kernel performs operations --> kernel returns the output to the user 
+
+SERVICES DONE BY SYSTEM CALL :-->
+1) process creation management 
+2) main memory access management 
+3) File access directory and file system management 
+4) Device handling (I/O)
+5) protection 
+6) networking 
+
+SYSTEM CALL CATEGORIES :-->
+Process control :-->
+1) create process ( for example fork or Unix like systems or NTEprocess in the windows NT native api ) 
+2) terminate process 
+3) load execute 
+4) get/set process attributes 
+5) wait for time , wait event , signal event 
+6) allocate and memory 
+
+File management:-->
+1) file creation 
+2) file read and write 
+3) get set device attributes 
+4) logical attach or detach devices 
+
+Information maintain :-->
+1) date time and system informations 
+2) getset process file or device metadata (including othor opener creaton time and management file etc) 
+
+Communication :-->
+1) create data , delete data 
+2) send and read data 
+3) transfer status information 
+4) attach or detach remote devices 
+
+Protection :-->
+1)  get set file permissions 
+
+Fork() 
+         A system call which is used to create a new process which is called child process 
+( Which runs concurrently with the process that makes the fork() call ( parent process ) 
+(Both parent process and child process run concurrently)
+
+PARAMETES AND RETURN VALUE :---
+1) Negative value :  creation of a child process is unsuccessful 
+2) zero value : returned to the the newly created child process 
+3) positive value : return to the parent or caller . The value contains process ID of newly created child process. 
+
+Whenever the new process creating using system call child process created and id allocated .
+:--> Child and parent both execute further from next statement of next fork call 
+
+No of child process = 2^n-1
+No of process = 2^n
