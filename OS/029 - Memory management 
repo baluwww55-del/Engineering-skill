@@ -1,0 +1,79 @@
+MEMORY MANAGEMENT:-->
+
+          Module of operating system which manages memory in an operating system 
+
+MEMORY MANAGEMENT FUNCTIONS :-->
+1) memory allocation :- when an process ready to execute it just need memory .
+2) memory reallocation :- when an memory gets completed its execution is had to delete the memory given .
+3) memory protection :-  is an technique of multiple memory allocation to a multiple process which can access only it's process resources and execute on cpu it is known as memory protection 
+
+Goals of memory management :->
+1) maximum utilisation of space :- minimum memory fragmentation (wastage of memory).
+2) ability to run larger program in limited space :- virtual memory concept
+
+Memory management technique :- 
+1) contiguous memory technique  :- implemented operating system and storing process in an contiguos or consecutive locations ( should be shared on main memory or physical memory on consecutive locations ) . 
+2) Non contiguous memory technique :-  process kept in partition ( means different different locations in an ram )  / process not to be stored in an consecutive memory locations 
+
+ contiguous memory technique  :- implemented operating system and storing process in an contiguos or consecutive locations ( should be shared on main memory or physical memory on consecutive locations ) .
+Contiguous memory technique have two partition:-
+1) Fixed partition .
+2) variable partition .
+
+
+
+2) Non contiguous memory technique :-  process kept in partition ( means different different locations in an ram )  / process not to be stored in an consecutive memory locations 
+1) paging .
+2) segmentation .
+
+
+
+Let's discuss contiguous memory technique:-
+( Entire process is stored in an contiguos memory locations ) 
+Eg : one theatre multiple friends sat on the same memory or consecutive seats ) 
+
+
+1) FIXED PARITION  MEMORY MANAGEMENT:-
+:- Fixed number of partitions when an process comes the os divides memory in the fixed number of partitions any new process can't come also 
+And all partitions of the memory of the same process 
+( The physics memory or main memory divided into fixed number of partitions and it can be size of variable size ( no fixed size ) these partition can be used to accomodate maximum one process ) 
+Eg :- dining table in an restaurant ( fixed tables ) and no new peoples can sit there . 
+Partition allocation :- restaurant owner chooses the table to give u it is the example of partitions allocations for a process 
+Partitions : 150KB,200KB,60KB,100KB 
+Partition allocation            |       allocated partition 
+Policy                                    |
+ 1) first fit                             |   150 KB 
+ 2) Best fit                            |     60 KB
+ 3)  worst fit                         |   200 KB 
+ 4) next fit                            |    100 KB
+Next fit search circularly in the circular manner only 
+Which ever policy is used doesn't matter there will be some empty space left in the partition 
+If ure in a restaurant and there is table of six member and four ppls are sitting u cant sit two places waste so it is known as wastage of chairs.  So like that only memory partition is waster it is known as only internal fragmentation 
+
+Fragmentation:- waste of memory 
+Internal :- in an ram means extra space which is given in ram known as internal fragmentation.
+
+Internal fragmentation :- If extra space is allocated to a process than its required space then it is the wastage of space. The spaces wasted is known as Internal memory fragmentation / internal fragmentation 
+NOTE :- > We can keep only  max degree multiprogramming ( no of process is limited / controlled by the number of partitions ) 
+
+
+
+VARIABLE PARTITION MEMORY MANAGEMENT:-
+
+We will create a Partition in size of the process known as variable partition 
+Definition :- main memory is not divided into partition initially it created partition when an new process is arrived . partition created of the same sizes and allocated into that partition according to the process size 
+--> Hence no any internal fragmentation ( wastage of memory ) 
+If there is available of space and doesnot to allocate partition for process due to consecutive it is known as External fragmentation
+Definition:- If enough space is available to store a process but not be stored on contiguos locations hence such wastage of space is known as External fragmentation 
+
+
+:-> Both of fixed and variable partition are contiguous memory allocations techniques which allocates partition for a process in a consecutive 
+Solution for this problem is known as compaction 
+
+
+Compaction :- collect entire allocated processes into one side of memory so that other side of memory can have entire of free space 
+After compaction :- we will be having free memory space and we can utilise memory space 
+
+Drawback of compaction :- 
+*) But compaction is time consuming process 
+
