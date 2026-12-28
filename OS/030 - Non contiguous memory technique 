@@ -1,0 +1,48 @@
+NON CONTIGUOS MEMORY MANAGEMENT TECHNIQUE:->
+Process is scattered in an memory not allocated 
+At one area 
+1) paging :- scattered in same size of memory areas 
+2) segmentation :- scattered in variable size of memory areas 
+
+PAGING :- 
+*) Process is divided in equal size of pages 
+*) Physical memory is divided in the same equal size of frames 
+*) pages are scattered in frames 
+
+
+Operating system maintain table 
+Table actually shows where is the list 
+Name of the table is page table 
+Frames numbers are stored in the page table 
+1) no of entries in the page table = no of pages in the process 
+2) each entry of page table contains Frame number + extra bits 
+3) page table size = no of entries in page table (no of pages )    x   one entry size ( one entry size ) 
+
+This page table is also will be stored in the main memory only in the form of pages 
+
+Page table is also stored in an main memory in the form of pages in form of single pages or multiple pages but it is stored 
+
+Page table is maintained by an operating system 
+
+PAGING :- 
+1) process is divided into the equal sizes of pages 
+2) physical memory is divided in the same equal size of frames 
+3) processor will have a view of process and its pages 
+4) pages are scattered in frames 
+5) page table is used to map a process page to a physical frame 
+
+Whenever cpu request a specific content of a process --> we will find out the content present in which group  
+1) find out the content present in which group 
+2) search the page table and get the frame number in which the pge is stored  
+3) go to that frame number and get the content from that frame 
+4) important:-> 2 Times physical memory is accessed 
+1 --> for page table to get entry 
+2 ---> content 
+
+Pages
+1) contains code also to execute 
+2) pages contains instruction also 
+3) pages also contains data also like global variable and all those things 
+
+*) Cpu executes process in based on program counter which is given by an operating system 
+
