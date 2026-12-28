@@ -1,0 +1,63 @@
+PAGING ADDRESS TRANSLATION :-
+Page size = Kilobytes
+Cpu request page we will check the number and search we will get frame number and go to the main memory by frame number and give the content cpu has requested 
+
+Eg: page size = 2bytes if pages is four 
+The process is = 4*2 bytes = 8 bytes 
+Page size = frame size 
+Physical memory size = frames * page size 
+Whenever process comes operating system provides logical number and it is stored in the main memory for that which is page table maintained 
+
+If cpu wants to access it has to provide the logical adress operating system provided to process contents 
+
+The adress which is given to content is known as logical adresses 
+
+In this logical adress two informations are hidden 
+1) logical adress belongs to which page number 
+2) starting two number gives page number 
+3) cpu generates always logical adress 
+4) Left side page number right side byte number 
+
+*) 2^10 = 10 bits are required to identify each page number 
+*) Bits for page number = ( log of base 2 page in process )
+*) Bits for byte number / line number in the page = log of page size 
+
+If we collect group of logical adresses is known as logical adress space 
+Group of logical adress = logical adress space/LAS
+
+NOTE :- Process size and logical adress space  size both are same . 
+
+Physical adress space = collection of all physical adressess 
+Physical adresses size = physical memory size 
+16 bytes = 4 bits = 2^4 is the process size 
+64 bytes 6 6 bits = 2^6 is the process size 
+
+Physical adress is divided into two parts 
+1) frame number 
+2) byte number = vice versa ( square  roots ) 
+
+Bits for Frame number = log ( no of frames in physical memory ) 
+Bits for byte number = log ( page size )  / line no / page offset / displacement . 
+
+CPU  generates logical adress 101 it searches in the content table and checks which byte  
+Whenever the logical adress into two parts 
+Left side frame number right side byte number
+
+NOTE :- 
+      Cpu generates the logical adress and we divide into two parts displacement and page number we will take this and go to page table in that we will get the frame number that frame number we will take and append as displacement and whatever we will get after appending we will get the physical address using that physical adress my cpu access the content in physical main memory table 
+
+If page number is 0 we have to leave 0 entries 
+If page number is 1 we have to  leave 1 entries 
+If page number is 2 we have to leave 2 entries 
+And we have to get the physical adress 
+
+Page table is stored in the main memory or in the physical memory in the form of pages
+There is register PTBR ( page table base register )  which holds starting physical adress of page table
+
+
+
+
+
+
+
+
