@@ -1,0 +1,51 @@
+Time required paging :- 
+Cpu generates the logical address and it's a process adress and it can't be accessed directly to the main memory 
+Through TLB we can access the main memory 
+
+When cpu generates an address and to access the content two things required 
+1) translate the logical address to physical address
+2) access the content 
+
+How to converted the logical address to physical address converted using the page table 
+
+Where the page table is stored?  it is stored in main memory . 
+
+Teff = 2tmm
+Effective memory access time = page table access time + content access time from main memory 
+
+By default we know page table is stored in main memory in that case above formula will be more specific to main memory access = 2tmm
+
+Page table is very small and is kept in / stored in registers ( cpu register )
+Mm so the register access time is very small 
+Teff = mm 
+
+Nothing is given take 2tmm formula
+
+PERFOMANCE IMPROVEMENT :- 
+2tmm is not efficient time so we use TLB to improve performance and time 
+TLB = translation lookaside buffer 
+To keep specific physical address frequently accesses the physical address which can be stored in TLB 
+
+TLB access time compare to teff is very very small 
+In TLB provides physical adress and it can accessed in main memory 
+
+Definition :- translation lookaside buffer is a memory hardware that is used to reduce the time taken to access a user memory location. 
+It stored few frequently accessed page table entries so that cpu can get physical address without accessing main memory in less time 
+Very speed and veryeffcient and very efficient 
+
+Working :- Cpu generates logical address and logical adress have page number / offset and we search this page number into TLB if it hits we will get the frame number we will take this displacement / append the displacement and get the physical memory and access data 
+TLB hit  = when an required entries in the TLB 
+TLB miss = required entry is not in the TLB 
+
+
+
+EFFECTIVE ACCESS TIME WITH TLB 
+TLB hit = H * (  Ttlb + tmm ) + ( 1 - H ) ( TLB  + 2*tmm ) 
+Teffective = TLB + tmm + ( 1 - H ) tmm 
+Easier short cut way to use this formula 
+
+
+
+
+
+
