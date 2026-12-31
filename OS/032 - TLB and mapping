@@ -1,0 +1,30 @@
+TLB TAGS AND DIRECT MAPPING:->
+TLB : 
+      Translation lookasude buffer is a memory hardware is used to reduce memory time taken efficiently 
+( Remember recently used physical adresses ) 
+
+TLB CANT HOLD FULL PHYSICAL OR MAIN MEMORY SO WE HAVE TO CHOOSE 
+*) TLB is searched using the page number of logical adress 
+
+TLB MAPPINGS : shows the page number in TLB is known as mapping 
+Definition :- pattern to bring page table entry into TLB that pattern is known as mapping 
+Three types of mappings 
+1) direct mapping 
+2) set associative mapping 
+3) fully associative mapping 
+
+3) fully associative mapping using content addressable memory ( in COA )  : these content memory doesnot have addresses . Searching is done using the content .
+Content addressable memory is very very fast 
+
+2) Direct mapping :- TLB can store four entries 
+In direct mapping we have stored on the linear wise like 0 at 0 1 maps to 1 2 to 2 3 to 3 and 4 to 0  it is known as direct mapping all mapping are whichever the cpu is used frequently  
+
+If the cpu is want page number four we go for frame number 0 but entry is calculated as 4 only  
+And this is known as TAG 
+Tag represent / identify which is number currently present here 
+ 
+Page number has two parts 
+1) TLB entry number 
+2) TAG : depends upon how many entries
+Bits for TLb entry number = log ( no of entries in TLB ) 
+Practice questions baluu 
