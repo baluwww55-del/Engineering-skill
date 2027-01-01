@@ -1,0 +1,34 @@
+TLB TAGS AND SET ASSOCIATIVE MAPPING 
+Problem with direct mapping :- what happens when cpu generates request for frame number sequence 
+1,5,1,5 ......
+So many TLB miss will occur due to access to eliminate this problem ( solution ) we have SET ASSOCIATIVE MAPPING 
+
+SET ASSOCIATIVE MAPPING:- 
+2 way set associative mapping we will organize the TLB in such a way each index will keep 2 entries 
+By keeping two entries we can access 1,5 there is issue at all 
+
+How to solve the question exactly 
+Page number divide into two parts :-  
+1) TAG 
+2) SET NUMBER ( bits in TLB no = log ( no sets in TLB ) ) 
+No of sets in TLB= no of entries in TLB ( divided by ) k  ( k = set associativity ) 
+
+Set associative mappings :- 
+1) question is to find the number of bits using the given values 
+ La = 20 bits 
+Page size = 236 bytes 
+TLB entries = 512 entries 4- way set associative 
+Tag bits = ? 
+
+Page number = tag and number of  sets 
+No of sets in TLB = no of entries / associativity 
+512/4 = 2^9 / 2^2 = set of bits = 2^7 = 7 bits 
+
+Practice questions on this baluu u will get knowledge 
+
+
+
+
+
+
+
