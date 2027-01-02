@@ -1,0 +1,30 @@
+Page table size  >  page size 
+Then page table should be stored on multiple pages 
+
+Now what ? 
+Can you keep entire page table in single page 
+If not then how to access the specific entry 
+This is why we go for multilevel paging 
+
+MULTILEVEL PAGING :- 
+Logical address is dividing into two parts  page entries and offset 
+Example of 32 bytes means 5 bits =  2^5
+
+In first we have to ask the page table that our requested entry is in which part ( frame number ) 
+After that we have to go for physical memory 
+
+Page number is divided into two parts 
+1) tells in which part 
+2) tells entry of that part 
+
+Why multilevel paging is used :-  When an entire  page table can not be stored on single frame 
+Outer page table stored in PTR which gives frame number and we can get page entry 
+Logical adress divided into two parts 
+And page inner and outer is divided 
+Outer page table entry + inner entry table 
+
+What is page table size = no of pages into entry sizes 
+No of page table entries in one page = page size / entry pages no of pages for page table = no of pages table size / page size  = answer 
+
+Logical address division 
+No of pagees increase and page table also increases 
