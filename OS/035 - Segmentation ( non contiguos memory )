@@ -1,0 +1,43 @@
+revision:- 
+contiguos and non contiguos memory 
+fixed             variable partition 
+
+// segmentation :- 
+              which is known as non contiguos memory 
+              
+*) divide process in logiacally related partition ( segment ) . 
+*) segments are scattered in physical memory .
+
+*) segments can be of variable sizes.  
+*) track pages we have track record known as page table and it is known as segment table in segmentation.
+
+
+in segment table stores address eg seg1 starts from adress number 1001 . 
+base means = starting address eg : adressing starts from 1001 
+in the actual gate question we get adress in an hexadecimal form 
+
+what is the problem facing when segment have different different sizes :- 
+then it can be stored and confused to access so it has to be limit 
+
+*) limit = size of the segment ( these many bytes have to access below this only ) . 
+
+*) if an cpu  bit number is exceeding its limit then operating system it will denies and says that wrong address is generated 
+    base address (for that specific segment)   +   displacement = logical address (this is a interrupt the operating system trap)
+
+    first we have to check the segment limit and if it passes then we have proceed the calculation 
+
+    *) Baluu ( baseadress + displacement ) very fundamental so keep it in mind never forget . 
+
+    if it is greater than this so we dont have to proceed it is wrong . 
+    operating system decides  what can be the maximum displacment or the process size segment .  
+
+    if cpu generated a logical adress  in that segment is 2 (300) and displacement is 400  beyond the segment number  
+    what will be the physical address so then there will be physical address of 700 and it checks whether it belong to the segment table or not 
+
+    there will be a protection so it cant access if it is limit exceeded then it is wrong 
+
+    segmentation :- 
+    1) size of the segment can vary so along with base keeep limit information also .  
+    2) limit defines max number of words within the segment (used for memory protection ) . 
+    
+  
